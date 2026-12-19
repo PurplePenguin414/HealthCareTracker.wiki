@@ -1,13 +1,11 @@
-# iPhone Widget and Home Screen
-
-## Add it to your home screen (no setup)
+# Add it to your home screen (no setup)
 
 1. Open your site in **Safari** on your iPhone.
 2. Tap **Share → Add to Home Screen**.
 
 It opens full screen like an app. If you ever change your domain, delete the old icon and add it again from the new address. You'll also need to log in again, because logins are tied to the domain.
 
-## Live widget with Scriptable
+# Live widget with Scriptable
 
 A widget showing how many medications are overdue or due soon, without opening the app. It uses the free **Scriptable** app from the App Store.
 
@@ -25,7 +23,7 @@ iOS decides when the widget refreshes (usually every 15 to 60 minutes). Tapping 
 
 The widget only reads **medication counts and names**. It can't see appointments, period data, therapy notes, or Emergency Info.
 
-### Widget shows "Couldn't load"
+## Widget shows "Couldn't load"
 
 - Check `WIDGET_URL` is HTTPS and spelled right.
 - Test it in a browser: `https://your-domain/api/widget/summary?key=YOUR_KEY` should return JSON.
