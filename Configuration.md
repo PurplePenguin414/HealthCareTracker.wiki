@@ -1,4 +1,4 @@
-# Configuration
+# How To Set Up The Configuration
 
 All settings live in `.env`. Restart after changing it:
 
