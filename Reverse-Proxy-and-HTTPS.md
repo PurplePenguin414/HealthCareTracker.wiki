@@ -1,10 +1,8 @@
-# Reverse Proxy and HTTPS
-
 The container only listens on `127.0.0.1:3030`, so it can't be reached from the internet until you put a reverse proxy in front of it. **Always use HTTPS.** This app holds health data.
 
 The examples use `health.example.com`. Replace it with your domain, and point that domain's DNS A record at your server first.
 
-## Caddy (easiest, automatic HTTPS)
+# Caddy (easiest, automatic HTTPS)
 
 ```
 health.example.com {
@@ -12,7 +10,7 @@ health.example.com {
 }
 ```
 
-## Apache
+# Apache
 
 Enable the modules, then create a site:
 
@@ -36,7 +34,7 @@ sudo systemctl reload apache2
 sudo certbot --apache -d health.example.com
 ```
 
-## nginx
+# nginx
 
 ```nginx
 server {
@@ -53,11 +51,11 @@ server {
 
 Then `sudo certbot --nginx -d health.example.com`.
 
-## Using Cloudflare
+# Using Cloudflare
 
 Keep the DNS record **grey-cloud (DNS only)** until your certificate is issued, then switch to proxied if you like. After a deploy, a stale browser or CDN cache is the most common reason a change doesn't appear. Hard refresh, or fully close and reopen the page.
 
-## Letting another container reach the app
+# Letting another container reach the app
 
 If another Docker app (a dashboard, for example) needs to call this one by name, join both to the same Docker network. Don't edit the tracked `docker-compose.yml`, since that blocks `git pull`. Create a `docker-compose.override.yml` next to it instead. It is merged automatically and ignored by git:
 
@@ -73,6 +71,6 @@ networks:
 
 Create the network once with `docker network create shared-net` if it doesn't exist, then `docker compose up -d --force-recreate`. The other container can then use `http://med-tracker:3000`.
 
-## Rate limiting
+# Rate limiting
 
 There is no built-in rate limiting. If the site is reachable from the internet, add a rule at your proxy or CDN (for example limiting `POST /api/login`).
